@@ -22,9 +22,11 @@ export class CatsService {
 
   public async remove(id: string): Promise<CatDTO> {
     const cat = await this.repository.findById(id);
+
     if (isNil(cat)) {
       throw new NotFoundException(id);
     }
+
     await this.repository.delete(id);
 
     return this.mapper.toDto(cat);
@@ -32,6 +34,7 @@ export class CatsService {
 
   public async update(id: string, updates: UpdateCatDTO): Promise<CatDTO> {
     const cat = await this.repository.findById(id);
+
     if (isNil(cat)) {
       throw new NotFoundException(id);
     }

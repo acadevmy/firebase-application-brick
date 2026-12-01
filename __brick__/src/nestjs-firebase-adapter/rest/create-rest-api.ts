@@ -14,6 +14,7 @@ import { resolveLazyType } from '../utilities';
 
 export function createRestApi(moduleCls: LazyImport): HttpsFunction;
 export function createRestApi(opts: HttpsOptions, moduleCls: LazyImport): HttpsFunction;
+
 export function createRestApi(
   optsOrModuleCls: HttpsOptions | LazyImport,
   moduleCls?: LazyImport,

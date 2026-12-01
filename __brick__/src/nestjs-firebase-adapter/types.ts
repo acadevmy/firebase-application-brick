@@ -10,5 +10,4 @@ export interface DefaultExport<T = unknown> {
 
 export type LazyImport<T = unknown> = () => Promise<Type<T> | DefaultExport<T>>;
 
-
 export type InjectLazyService = <T>(module: LazyImport, service: LazyImport<T>) => Promise<T>;

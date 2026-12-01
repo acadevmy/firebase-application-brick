@@ -7,8 +7,8 @@ import { DefaultExport, LazyImport } from './types';
 export const isDefaultExport = (value: any | DefaultExport): value is DefaultExport =>
   'default' in value;
 
-export const resolveLazyType: <T = unknown>(lazyImport: LazyImport<T>) => Promise<Type<T>> = memoize(
-  async (lazyImport) => {
+export const resolveLazyType: <T = unknown>(lazyImport: LazyImport<T>) => Promise<Type<T>> =
+  memoize(async (lazyImport) => {
     let loadedType = await lazyImport();
 
     if (isDefaultExport(loadedType)) {
@@ -16,5 +16,4 @@ export const resolveLazyType: <T = unknown>(lazyImport: LazyImport<T>) => Promis
     }
 
     return loadedType;
-  },
-);
+  });

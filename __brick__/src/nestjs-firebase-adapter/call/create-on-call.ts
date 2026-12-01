@@ -95,6 +95,7 @@ export function createNestOnCall<T>(
  * ```
  */
 export function createNestOnCall(moduleCls: any, handler: NestOnCallHandler<unknown>): NestOnCall;
+
 export function createNestOnCall<T>(
   moduleCls: any,
   dtoTypeOrHandler: ClassConstructor<T> | NestOnCallHandler<T>,
